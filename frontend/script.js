@@ -5,108 +5,80 @@ document.addEventListener("DOMContentLoaded", () => {
   const totalNaoGosteiSpan = document.getElementById("total-nao-gostei");
   const totalVotosSpan = document.getElementById("total-votos");
 
-  const API_URL = 'http://localhost:3000/filmes';
+  let filmes = [];
+  let totalGostei = 0;
+  let totalNaoGostei = 0;
 
+  function renderizarFilmes() {
+    filmesContainer.innerHTML = "";
+    filmes.forEach((f, index) => {
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <img src="${f.imagem}" alt="Imagem do filme">
+        <div>
+            <h3>${f.titulo}</h3>
+            <p><strong>Gênero:</strong> ${f.genero}</p>
+            <p>${f.descricao || ""}</p>
+            <div class="vote-buttons">
+                <button class="gostei-button" data-index="${index}">Gostei</button>
+                <button class="nao-gostei-button" data-index="${index}">Não Gostei</button>
+            </div>
+            <div class="individual-votes">
+                <span>Gostei: <span id="gostei-${index}">${f.gostei}</span></span>
+                <span>Não Gostei: <span id="nao-gostei-${index}">${f.naoGostei}</span></span>
+            </div>
+        </div>
+      `;
+      filmesContainer.appendChild(div);
+    });
 
-  const renderizarFilmes = async () => {
-    try {
-      const response = await fetch(API_URL);
-      const filmes = await response.json();
-
-      filmesContainer.innerHTML = "";
-      let totalGostei = 0;
-      let totalNaoGostei = 0;
-
-      filmes.forEach(filme => {
-        const div = document.createElement("div");
-        div.innerHTML = `
-          <img src="${filme.imagem}" alt="Imagem do filme">
-          <h3>${filme.titulo}</h3>
-          <p><strong>Gênero:</strong> ${filme.genero}</p>
-          <p>${filme.descricao || ""}</p>
-          <div class="vote-buttons">
-              <button class="gostei-button" data-id="${filme.id}">Gostei</button>
-              <button class="nao-gostei-button" data-id="${filme.id}">Não Gostei</button>
-          </div>
-          <div class="individual-votes">
-              <span>Gostei: <span id="gostei-${filme.id}">${filme.gostei || 0}</span></span>
-              <span>Não Gostei: <span id="nao-gostei-${filme.id}">${filme.naoGostei || 0}</span></span>
-          </div>
-        `;
-        filmesContainer.appendChild(div);
-
-        totalGostei += filme.gostei || 0;
-        totalNaoGostei += filme.naoGostei || 0;
+    document.querySelectorAll(".gostei-button").forEach(button => {
+      button.addEventListener("click", (event) => {
+        const index = event.target.dataset.index;
+        filmes[index].gostei++;
+        totalGostei++;
+        atualizarContadores();
       });
+    });
 
-      totalGosteiSpan.textContent = totalGostei;
-      totalNaoGosteiSpan.textContent = totalNaoGostei;
-      totalVotosSpan.textContent = totalGostei + totalNaoGostei;
-
-      document.querySelectorAll(".gostei-button").forEach(button => {
-        button.addEventListener("click", () => votar(button.dataset.id, "gostei"));
+    document.querySelectorAll(".nao-gostei-button").forEach(button => {
+      button.addEventListener("click", (event) => {
+        const index = event.target.dataset.index;
+        filmes[index].naoGostei++;
+        totalNaoGostei++;
+        atualizarContadores();
       });
-      document.querySelectorAll(".nao-gostei-button").forEach(button => {
-        button.addEventListener("click", () => votar(button.dataset.id, "naoGostei"));
-      });
-    } catch (error) {
-      console.error("Erro ao carregar filmes:", error);
-    }
-  };
+    });
+  }
 
-  const votar = async (id, tipoVoto) => {
-    try {
-      const response = await fetch(`${API_URL}/${id}`);
-      const filme = await response.json();
+  function atualizarContadores() {
+    totalGosteiSpan.textContent = totalGostei;
+    totalNaoGosteiSpan.textContent = totalNaoGostei;
+    totalVotosSpan.textContent = totalGostei + totalNaoGostei;
+    filmes.forEach((f, index) => {
+      document.getElementById(`gostei-${index}`).textContent = f.gostei;
+      document.getElementById(`nao-gostei-${index}`).textContent = f.naoGostei;
+    });
+  }
 
-      if (tipoVoto === "gostei") {
-        filme.gostei = (filme.gostei || 0) + 1;
-      } else {
-        filme.naoGostei = (filme.naoGostei || 0) + 1;
-      }
-
-      await fetch(`${API_URL}/${id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(filme),
-      });
-
-      renderizarFilmes();
-      
-    } catch (error) {
-      console.error("Erro ao votar:", error);
-    }
-  };
-
-  formCadastro.addEventListener("submit", async (e) => {
+  formCadastro.addEventListener("submit", (e) => {
     e.preventDefault();
-    
+    const titulo = formCadastro.titulo.value;
+    const genero = formCadastro.genero.value;
+    const imagem = formCadastro.imagem.value;
+    const descricao = formCadastro.descricao.value;
+
     const novoFilme = {
-      titulo: formCadastro.titulo.value,
-      genero: formCadastro.genero.value,
-      imagem: formCadastro.imagem.value,
-      descricao: formCadastro.descricao.value,
+      titulo,
+      genero,
+      imagem,
+      descricao,
       gostei: 0,
-      naoGostei: 0
+      naoGostei: 0,
     };
 
-    try {
-      await fetch(API_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(novoFilme),
-      });
-
-      formCadastro.reset();
-      renderizarFilmes(); // Chamado após o POST, garantindo que o filme foi salvo.
-    } catch (error) {
-      console.error("Erro ao cadastrar filme:", error);
-    }
+    filmes.push(novoFilme);
+    formCadastro.reset();
+    renderizarFilmes();
   });
-
-  renderizarFilmes();
 });
