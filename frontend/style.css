@@ -1,0 +1,149 @@
+body {
+  font-family: sans-serif;
+  padding: 0px 20px 50px 20px;
+  background-color: #121212;
+  color: #e0e0e0; 
+}
+
+h1, h2 {
+  color: #a766ff;
+}
+
+h1 {
+  font-size: xxx-large;
+  display: flex;
+  justify-content: center;
+}
+
+h2 {
+  font-size: xx-large;
+}
+
+#hub {
+  background-color: #1e1e1e;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: row
+}
+
+#form-cadastro input,
+#form-cadastro textarea {
+  width: 60%;
+  height: 50px;
+  padding: 10px;
+  margin: 5px 0;
+  box-sizing: border-box;
+  background-color: #333;
+  border: 1px solid #555;
+  color: #e0e0e0;
+  border-radius: 6px;
+  margin-left: 30px;
+}
+
+#form-cadastro button {
+  background-color: #a766ff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+  display: block;
+  margin-left: 30px;
+}
+
+#form-cadastro button:hover {
+  background-color: #8c4bff;
+}
+
+#filmes-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px; 
+  text-align: center;
+}
+
+#filmes-container > div {
+  border: 1px solid #333;
+  background-color: #1e1e1e;
+  margin: 0;
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  align-items: center;
+  text-align: center;
+}
+
+
+#filmes-container > div > div {
+  display: block;
+  float: left;
+  flex-grow: 1;
+  margin-left: 20px;
+}
+
+img {
+  max-width: 150px;
+  height: 250px; 
+  object-fit: cover;
+  border-radius: 8px;
+  display: grid;
+  justify-content: left;
+  align-items: flex-start;
+}
+
+.hub vote-counter {
+  background-color: #1e1e1e;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #333;
+  width: 40%;
+}
+
+#vote-counter p {
+  font-size: x-large;
+}
+
+.vote-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: auto; 
+
+}
+
+.vote-buttons button {
+  padding: 8px 15px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+  width: 100px;
+}
+
+.gostei-button {
+  background-color: #28a745;
+}
+
+.gostei-button:hover {
+  background-color: #218838;
+}
+
+.nao-gostei-button {
+  background-color: #dc3545; 
+}
+
+.nao-gostei-button:hover {
+  background-color: #c82333;
+}
+
+.individual-votes {
+  font-size: 0.9em;
+  color: #aaa;
+  margin-top: 10px;
+}

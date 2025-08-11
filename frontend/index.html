@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registro de Filmes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Catálogo de Filmes</h1>
+
+  <div id="hub">
+    <h2>Cadastrar Novo Filme</h2>
+    <form id="form-cadastro">
+      <input type="text" placeholder="Título" name="titulo" required />
+      <input type="text" placeholder="Gênero" name="genero" required />
+      <input type="url" placeholder="URL da imagem" name="imagem" required />
+      <textarea placeholder="Descrição (opcional)" name="descricao"></textarea>
+      <button type="submit">Cadastrar</button>
+    </form>
+
+    <div id="vote-counter">
+    <h2>Contador Geral de Votos</h2>
+    <p>Gostei: <span id="total-gostei">0</span></p>
+    <p>Não Gostei: <span id="total-nao-gostei">0</span></p>
+    <p>Total de Votos: <span id="total-votos">0</span></p>
+    </div>
+    
+  </div>
+
+  <div id="filmes-container"></div>
+  </div>
+
+  
+
+  <script src="script.js"></script>
+</body>
+</html>
